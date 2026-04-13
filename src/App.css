@@ -360,6 +360,38 @@ body {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
+/* ── Shapes ── */
+.shape-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 30px;
+  min-height: 200px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.shape-svg {
+  width: 180px;
+  height: 180px;
+}
+
+.text-choices .number-choices {
+  gap: 12px;
+}
+
+.text-choices .number-btn {
+  width: auto;
+  height: auto;
+  min-width: 120px;
+  border-radius: 50px;
+  padding: 12px 24px;
+  font-size: 1.1rem;
+}
+
 /* ── Celebration ── */
 .celebration-overlay {
   position: fixed;
