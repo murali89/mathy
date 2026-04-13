@@ -42,6 +42,46 @@ export function generateCountingProblems(count = 8) {
   return problems;
 }
 
+const SHAPES = [
+  { name: 'Circle' },
+  { name: 'Square' },
+  { name: 'Triangle' },
+  { name: 'Rectangle' },
+  { name: 'Pentagon' },
+  { name: 'Hexagon' },
+  { name: 'Oval' },
+  { name: 'Star' },
+];
+
+export function generateShapesProblems(count = 8) {
+  const problems = [];
+  const used = new Set();
+  for (let i = 0; i < count; i++) {
+    let shape;
+    if (used.size < SHAPES.length) {
+      do {
+        shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+      } while (used.has(shape.name));
+      used.add(shape.name);
+    } else {
+      shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+    }
+    const distractors = shuffle(
+      SHAPES.filter((s) => s.name !== shape.name)
+    )
+      .slice(0, 3)
+      .map((s) => s.name);
+    problems.push({
+      id: `shapes-${i}`,
+      shapeName: shape.name,
+      color: pickColor(),
+      answer: shape.name,
+      choices: shuffle([shape.name, ...distractors]),
+    });
+  }
+  return problems;
+}
+
 export function generateSplodgeProblems(count = 8) {
   const problems = [];
   // First half: just splodges (multiples of 10)

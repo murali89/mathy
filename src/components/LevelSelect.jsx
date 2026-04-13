@@ -12,6 +12,12 @@ export default function LevelSelect({ onSelect }) {
       description: 'Splodges & dots!',
       icon: '🟣',
     },
+    {
+      id: 'shapes',
+      title: 'Shapes',
+      description: 'Name the shapes!',
+      icon: '🔷',
+    },
   ];
 
   return (
